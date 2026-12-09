@@ -1427,6 +1427,118 @@
         "code/src/content/AuthorContent.json",
         "code/src/pages/about-author/SpeakingGallery.tsx"
       ]
+    },
+    {
+      "asset_id": "app-icon-0",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon32V1.png",
+      "source": "design/branding/app-icon/Original.png",
+      "sha256": "6f14eb20e86e5b992cde270ad3c1f61b8058ed020834fec041de84b2ffd979c0",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "pages": [],
+      "references": [
+        "code/index.html",
+        "code/public/App.webmanifest"
+      ],
+      "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
+    },
+    {
+      "asset_id": "app-icon-1",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon48V1.png",
+      "source": "design/branding/app-icon/Original.png",
+      "sha256": "07994717d20440845cbda9115c6d8fd8ec936816dc1df882b04598997bf02004",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "pages": [],
+      "references": [
+        "code/index.html",
+        "code/public/App.webmanifest"
+      ],
+      "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
+    },
+    {
+      "asset_id": "app-icon-2",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon180V1.png",
+      "source": "design/branding/app-icon/Original.png",
+      "sha256": "3888b38aee836ef1aad48ed6012047bd6c26cf3c6c6bb4761af020ca6a8b95c8",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "pages": [],
+      "references": [
+        "code/index.html",
+        "code/public/App.webmanifest"
+      ],
+      "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
+    },
+    {
+      "asset_id": "app-icon-3",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon192V1.png",
+      "source": "design/branding/app-icon/Original.png",
+      "sha256": "569b9fb124446f08e5bd75730965915389ba321b0c40fe41272521d64f5ccb51",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "pages": [],
+      "references": [
+        "code/index.html",
+        "code/public/App.webmanifest"
+      ],
+      "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
+    },
+    {
+      "asset_id": "app-icon-4",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/Icon512V1.png",
+      "source": "design/branding/app-icon/Original.png",
+      "sha256": "ac1d300c949d810ff1f8dc6e616a5be2109bc89aa22a29b2178e001146f4183b",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "pages": [],
+      "references": [
+        "code/index.html",
+        "code/public/App.webmanifest"
+      ],
+      "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
+    },
+    {
+      "asset_id": "app-icon-5",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/IconMaskable512V1.png",
+      "source": "design/branding/app-icon/Original.png",
+      "sha256": "76812bd93e53ccee7a44463cd5da0d04224fd803d75d54e5faaf7e51c00bec2f",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "pages": [],
+      "references": [
+        "code/index.html",
+        "code/public/App.webmanifest"
+      ],
+      "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
+    },
+    {
+      "asset_id": "app-icon-6",
+      "description": "Browser favicon and mobile home-screen shortcut",
+      "path": "code/public/assets/branding/app-icon/FaviconV1.ico",
+      "source": "design/branding/app-icon/Original.png",
+      "sha256": "0268320d41e952eea8c9584c919b1ff94947e41aec52dfa24cc5a031d8492b86",
+      "origin": "Original generated artwork commissioned by repository owner",
+      "approval": "Implementation and publication requested by owner; visual acceptance pending",
+      "access": "public",
+      "pages": [],
+      "references": [
+        "code/index.html",
+        "code/public/App.webmanifest"
+      ],
+      "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
     }
   ],
   "pending": [
