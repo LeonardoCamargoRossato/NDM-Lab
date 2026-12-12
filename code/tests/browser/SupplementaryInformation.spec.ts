@@ -15,7 +15,7 @@ test('supplementary public information, director gallery and manifesto cover',as
  await expect(page.locator('.director-card')).toHaveCount(2);
  const ro=page.locator('.director-card').filter({hasText:'Rosângela Viegas Maraschin'});
  await ro.click();
- const profile=page.getByRole('dialog',{name:'Rosângela Viegas Maraschin'});
+ const profile=page.locator('.director-profile-dialog [role="dialog"]');
  await expect(profile).toBeVisible();
  await profile.getByRole('button',{name:'Próxima imagem'}).click();
  await expect(profile.getByRole('heading',{name:'Leonardo Camargo Rossato'})).toBeVisible();
