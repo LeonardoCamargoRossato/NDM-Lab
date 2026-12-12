@@ -1,4 +1,5 @@
-export const publicBibliography=[
+type PublicBibliographicRecord={id:string;title:string;authors:string;year:number;doi?:string;url?:string};
+export const publicBibliography:PublicBibliographicRecord[]=[
 {id:'awan2022',title:'Quantum computing challenges in the software industry: A fuzzy AHP-based approach',authors:'Awan, U.; Hannola, L.; Tandon, A.; Goyal, R. K.; Dhir, A.',year:2022,doi:'10.1016/j.infsof.2022.106896'},
 {id:'baradziej2026',title:'Crypto-agility as an organizational capability: A conceptual reframing of post-quantum readiness',authors:'Baradziej, S.',year:2026,doi:'10.3390/jcp6050150'},
 {id:'beauchene2019',title:'Is ambiguity aversion bad for innovation?',authors:'Beauchêne, D.',year:2019,doi:'10.1016/j.jet.2019.07.015'},
@@ -28,4 +29,4 @@ export const publicBibliography=[
 {id:'mosca2018',title:'Cybersecurity in an era with quantum computers: Will we be ready?',authors:'Mosca, M.',year:2018,doi:'10.1109/MSP.2018.3761723'},
 {id:'reale2023',title:'Decision-making during high-risk events: A systematic literature review',authors:'Reale, C. et al.',year:2023,doi:'10.1177/15553434221147415'},
 {id:'valkokari2025',title:'Roles of quantum ecosystem actors opening innovation paths from technology to impacts',authors:'Valkokari, K. et al.',year:2025,doi:'10.1142/S1363919625400274'}
-] as const;
+];

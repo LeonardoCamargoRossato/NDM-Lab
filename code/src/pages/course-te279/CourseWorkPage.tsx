@@ -1,4 +1,4 @@
-import {useState} from 'react';import {useLanguage} from '../../locales/LanguageContext';import {assets} from '../../lib/Assets';import ImageViewer from '../../components/viewers/ImageViewer';
+import {useState} from 'react';import VisibleImage from '../../components/cards/VisibleImage';import {useLanguage} from '../../locales/LanguageContext';import {assets} from '../../lib/Assets';import ImageViewer from '../../components/viewers/ImageViewer';
 type CourseWork={id:string;pt:string;en:string;method:string;date:string;summaryPt:string;summaryEn:string;visual?:boolean;video?:boolean};
 const works:CourseWork[]=[
  {id:'rpd-air',pt:'Aplicação do RPD em encontros aéreos',en:'RPD in midair encounters',method:'RPD',date:'',summaryPt:'Estudo de caso que aplica reconhecimento e avaliação de cursos de ação a um cenário de encontro aéreo.',summaryEn:'Case study applying recognition and evaluation of courses of action to a midair encounter scenario.',visual:true},
