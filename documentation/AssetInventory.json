@@ -1539,6 +1539,23 @@
         "code/public/App.webmanifest"
       ],
       "mapping_exception": "Shared browser and operating-system identity; consumed by HTML and web manifest, not a content route."
+    },
+    {
+      "asset_id": "research-hub-databases-webp",
+      "description": "Public LCR Research Hub project database overview screenshot, reused from the portfolio",
+      "pages": [
+        "researchhub"
+      ],
+      "path": "code/public/assets/researchhub/gallery/ResearchHubDatabases.webp",
+      "source": "LeonardoCamargoRossato/LCR-SolutionsArchitecture-IA-Quantum at 7790972e5a9b56d326925c24e7fe620e088073fc:code/public/projects/foton-ecosystem/lcr-researchhub-databases.webp",
+      "format": "WEBP",
+      "access": "public",
+      "rights": "Reuse directed by project owner; source is a public portfolio asset",
+      "status": "integrated",
+      "references": [
+        "code/src/lib/Assets.ts",
+        "code/src/pages/researchhub/ResearchHubPage.tsx"
+      ]
     }
   ],
   "pending": [

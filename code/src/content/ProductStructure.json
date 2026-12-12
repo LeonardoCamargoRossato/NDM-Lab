@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "pages": [
     {
       "id": "home",
@@ -69,7 +69,7 @@
       "labelKey": "course-deliverables",
       "parentId": "course-te279",
       "navigation": "context",
-      "component": "components/cards/AcademicCatalog.tsx",
+      "component": "pages/course-te279/CourseWorkPage.tsx",
       "assets": [
         "ita-institutional-logo"
       ],
@@ -205,8 +205,8 @@
       "id": "article-review",
       "route": "/artigo/revisao-bibliografica",
       "labels": {
-        "pt": "Revisão bibliográfica mínima",
-        "en": "Minimum literature review"
+        "pt": "Revisão bibliográfica",
+        "en": "Literature review"
       },
       "labelKey": "article-review",
       "parentId": "article-project",
@@ -219,13 +219,71 @@
       "id": "article-inventory",
       "route": "/artigo/inventario",
       "labels": {
-        "pt": "Inventário de artigos",
-        "en": "Article inventory"
+        "pt": "Inventário bibliográfico",
+        "en": "Bibliographic inventory"
       },
       "labelKey": "article-inventory",
       "parentId": "article-project",
       "navigation": "side",
       "component": "pages/article-project/ArticlePage.tsx",
+      "assets": [],
+      "status": "implemented"
+    },
+    {
+      "id": "education",
+      "route": "/educacao/*",
+      "labels": {
+        "pt": "Educação",
+        "en": "Education"
+      },
+      "labelKey": "education",
+      "parentId": "learn-more",
+      "navigation": "dropdown",
+      "component": "pages/education/EducationPage.tsx",
+      "assets": [],
+      "status": "implemented"
+    },
+    {
+      "id": "researchhub",
+      "route": "/researchhub",
+      "labels": {
+        "pt": "LCR Research Hub",
+        "en": "LCR Research Hub"
+      },
+      "labelKey": "researchhub",
+      "parentId": "learn-more",
+      "navigation": "dropdown",
+      "component": "pages/researchhub/ResearchHubPage.tsx",
+      "assets": [
+        "research-hub-databases-webp"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "article-manifesto",
+      "route": "/artigo/manifesto-quantico",
+      "labels": {
+        "pt": "Manifesto Quântico Nacional",
+        "en": "National Quantum Manifesto"
+      },
+      "labelKey": "article-manifesto",
+      "parentId": "article-project",
+      "navigation": "side",
+      "component": "pages/article-project/ResearchInfoPage.tsx",
+      "assets": [],
+      "status": "implemented"
+    },
+    {
+      "id": "article-supplementary",
+      "route": "/artigo/informacoes-suplementares",
+      "labels": {
+        "pt": "Supplementary Information",
+        "en": "Supplementary Information"
+      },
+      "labelKey": "article-supplementary",
+      "parentId": "article-project",
+      "navigation": "side",
+      "component": "pages/article-project/ResearchInfoPage.tsx",
       "assets": [],
       "status": "implemented"
     }
