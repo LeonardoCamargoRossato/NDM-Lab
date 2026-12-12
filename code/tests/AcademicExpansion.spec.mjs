@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('academic expansion pages, galleries, privacy and mobile layout',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('./#/educacao');
  await expect(page.getByRole('heading',{name:'Educação em NDM'})).toBeVisible();
  await expect(page.locator('.academic-work-card')).toHaveCount(20);
@@ -15,7 +15,7 @@ test('academic expansion pages, galleries, privacy and mobile layout',async({pag
  await expect.poll(()=>viewer.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
  await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);
  await page.goto('./#/artigo/manifesto-quantico');
- await expect(page.getByRole('link',{name:'Abrir a página oficial do Manifesto'})).toHaveAttribute('href','https://institutofoton.com.br/manifesto');
+ await expect(page.getByRole('link',{name:/Abrir a página oficial do Manifesto/})).toHaveAttribute('href','https://www.ictqfoton.org/manifesto');
  await page.goto('./#/artigo/informacoes-suplementares');
  await expect(page.getByRole('heading',{name:'Supplementary Information'})).toBeVisible();
  await expect(page.locator('a[href*="drive.google.com"],a[href*="docs.google.com"]')).toHaveCount(0);
