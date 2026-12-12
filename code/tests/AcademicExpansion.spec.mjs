@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('academic expansion pages, galleries, privacy and mobile layout',async({page})=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('./#/educacao');
  await expect(page.getByRole('heading',{name:'Educação em NDM'})).toBeVisible();
  await expect(page.locator('.academic-work-card')).toHaveCount(20);
