@@ -1,5 +1,6 @@
 import {useState} from 'react';import {useLanguage} from '../../locales/LanguageContext';import {assets} from '../../lib/Assets';import ImageViewer from '../../components/viewers/ImageViewer';
-const works=[
+type CourseWork={id:string;pt:string;en:string;method:string;date:string;summaryPt:string;summaryEn:string;visual?:boolean;video?:boolean};
+const works:CourseWork[]=[
  {id:'rpd-air',pt:'Aplicação do RPD em encontros aéreos',en:'RPD in midair encounters',method:'RPD',date:'',summaryPt:'Estudo de caso que aplica reconhecimento e avaliação de cursos de ação a um cenário de encontro aéreo.',summaryEn:'Case study applying recognition and evaluation of courses of action to a midair encounter scenario.',visual:true},
  {id:'costa-concordia',pt:'Estudo de caso Costa Concordia',en:'Costa Concordia case study',method:'RPD',date:'',summaryPt:'Análise acadêmica de um evento marítimo para discutir pistas, situação e decisões em contexto dinâmico.',summaryEn:'Academic analysis of a maritime event to discuss cues, situation, and decisions in a dynamic context.'},
  {id:'videocast',pt:'Videocast sobre RPD',en:'RPD videocast',method:'RPD',date:'',summaryPt:'Apresentação em vídeo sobre o uso do modelo RPD; a versão pública aguarda o link oficial do YouTube.',summaryEn:'Video presentation about applying the RPD model; the public version is waiting for the official YouTube link.',video:true},
