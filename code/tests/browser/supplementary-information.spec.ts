@@ -1,6 +1,6 @@
 import {expect,test} from '@playwright/test';
 test('supplementary public information, director gallery and manifesto cover',async({page})=>{
- const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('./#/artigo/informacoes-suplementares');
  await expect(page.getByRole('heading',{name:'Supplementary Information'})).toBeVisible();
  await expect(page.locator('.public-information-card')).toHaveCount(4);
