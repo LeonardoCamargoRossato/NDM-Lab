@@ -28,6 +28,10 @@ test('academic expansion pages, galleries, privacy and mobile layout',async({pag
  await page.keyboard.press('ArrowLeft');
  await expect.poll(()=>galleryViewer.locator('img').getAttribute('src')).toBe(firstImage);
  await page.keyboard.press('Escape');await expect(galleryViewer).toHaveCount(0);
+ await page.goto('./#/artigo');
+ await expect(page.locator('.research-subnav-card')).toHaveCount(4);
+ await expect(page.getByRole('link',{name:/Revisão bibliográfica/})).toHaveAttribute('href','/artigo/revisao-bibliografica');
+ await expect(page.getByRole('link',{name:/Manifesto Quântico Nacional/})).toHaveAttribute('href','/artigo/manifesto-quantico');
  await page.goto('./#/artigo/manifesto-quantico');
  await expect(page.getByRole('link',{name:/Abrir a página oficial do Manifesto/})).toHaveAttribute('href','https://www.ictqfoton.org/manifesto');
  await page.goto('./#/artigo/informacoes-suplementares');
