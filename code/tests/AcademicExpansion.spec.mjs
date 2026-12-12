@@ -13,6 +13,12 @@ test('academic expansion pages, galleries, privacy and mobile layout',async({pag
  await card.scrollIntoViewIfNeeded();await expect(card.locator('img')).toBeVisible();await card.click();
  const viewer=page.getByRole('dialog');await expect(viewer).toBeVisible();
  await expect.poll(()=>viewer.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+ const firstImage=await viewer.locator('img').getAttribute('src');
+ await expect(viewer.getByRole('button',{name:'Próxima imagem'})).toBeVisible();
+ await viewer.getByRole('button',{name:'Próxima imagem'}).click();
+ await expect.poll(()=>viewer.locator('img').getAttribute('src')).not.toBe(firstImage);
+ await page.keyboard.press('ArrowLeft');
+ await expect.poll(()=>viewer.locator('img').getAttribute('src')).toBe(firstImage);
  await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);
  await page.goto('./#/artigo/manifesto-quantico');
  await expect(page.getByRole('link',{name:/Abrir a página oficial do Manifesto/})).toHaveAttribute('href','https://www.ictqfoton.org/manifesto');
