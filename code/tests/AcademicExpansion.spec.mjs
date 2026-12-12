@@ -3,7 +3,7 @@ test('academic expansion pages, galleries, privacy and mobile layout',async({pag
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('./#/educacao');
  await expect(page.getByRole('heading',{name:'Educação em NDM'})).toBeVisible();
- await expect(page.locator('.academic-work-card')).toHaveCount(19);
+ await expect(page.locator('.academic-work-card')).toHaveCount(20);
  await page.getByRole('link',{name:'RPD — Recognition-Primed Decision'}).click();
  await expect(page.getByRole('heading',{name:'RPD — Recognition-Primed Decision'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Referências científicas'})).toBeVisible();
