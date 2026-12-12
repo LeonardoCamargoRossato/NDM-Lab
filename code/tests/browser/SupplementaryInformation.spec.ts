@@ -4,11 +4,18 @@ test('supplementary public information, director gallery and manifesto cover',as
  await page.goto('./#/artigo/informacoes-suplementares');
  await expect(page.getByRole('heading',{name:'Supplementary Information'})).toBeVisible();
  await expect(page.locator('.public-information-card')).toHaveCount(4);
+ await expect(page.getByRole('link',{name:'WebSeer'})).toHaveAttribute('href','/webseer');
+ await expect(page.getByRole('link',{name:'LCR Research Hub'})).toHaveAttribute('href','/researchhub');
+ await expect(page.getByRole('link',{name:'Trabalhos da disciplina'})).toHaveAttribute('href','/disciplina-te279/trabalhos');
  await expect(page.locator('.director-card')).toHaveCount(2);
  const ro=page.locator('.director-card').filter({hasText:'Rosângela Viegas Maraschin'});
  await ro.click();
  const profile=page.getByRole('dialog',{name:'Rosângela Viegas Maraschin'});
  await expect(profile).toBeVisible();
+ await profile.getByRole('button',{name:'Próxima imagem'}).click();
+ await expect(profile.getByRole('heading',{name:'Leonardo Camargo Rossato'})).toBeVisible();
+ await profile.getByRole('button',{name:'Imagem anterior'}).click();
+ await expect(profile.getByRole('heading',{name:'Rosângela Viegas Maraschin'})).toBeVisible();
  await expect(profile.getByRole('link',{name:'LinkedIn'})).toHaveAttribute('href','https://www.linkedin.com/in/rosangela-viegas-maraschin/');
  await page.keyboard.press('Escape');
  await page.goto('./#/artigo/manifesto-quantico');
