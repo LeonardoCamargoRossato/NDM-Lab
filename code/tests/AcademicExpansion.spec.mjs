@@ -15,8 +15,10 @@ test('academic expansion pages, galleries, privacy and mobile layout',async({pag
  await expect.poll(()=>viewer.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
  await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);
  await page.goto('./#/webseer');
+ await expect(page.getByRole('heading',{name:'WebSeer'})).toBeVisible();
+ await expect(page.locator('.screenshot-gallery .screenshot-card')).toHaveCount(9);
  const webSeerCard=page.locator('.screenshot-gallery .screenshot-card').first();
- await webSeerCard.scrollIntoViewIfNeeded();await webSeerCard.click();
+ await webSeerCard.click();
  const galleryViewer=page.getByRole('dialog');await expect(galleryViewer).toBeVisible();
  await expect.poll(()=>galleryViewer.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
  const firstImage=await galleryViewer.locator('img').getAttribute('src');
