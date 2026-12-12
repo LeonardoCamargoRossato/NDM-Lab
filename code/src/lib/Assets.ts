@@ -13,3 +13,4 @@ export const homeBackground: {imagePath: string | null; position: string; mobile
   opacity: 0.35,
 };
 export const homeBackgroundUrl = homeBackground.imagePath ? root + homeBackground.imagePath : null;
+\nexport const instituteDirectorPhotos={rosangela:root+'supplementary-information/directors/RosangelaMaraschin.webp',leonardo:root+'supplementary-information/directors/LeonardoRossato.webp'} as const;\nexport const manifestoCover=root+'supplementary-information/manifesto/OqueeoManifestoQuanticoNacional.webp';\n
