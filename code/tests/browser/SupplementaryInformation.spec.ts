@@ -1,6 +1,11 @@
 import {expect,test} from '@playwright/test';
 test('supplementary public information, director gallery and manifesto cover',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('./#/saiba-mais');
+ await expect(page.locator('.learn-module')).toHaveCount(4);
+ await expect(page.getByRole('link',{name:'WebSeer'})).toHaveAttribute('href','/webseer');
+ await expect(page.getByRole('link',{name:'LCR Research Hub'})).toHaveAttribute('href','/researchhub');
+ await expect(page.getByRole('link',{name:'Trabalhos da disciplina'})).toHaveAttribute('href','/disciplina-te279/trabalhos');
  await page.goto('./#/artigo/informacoes-suplementares');
  await expect(page.getByRole('heading',{name:'Supplementary Information'})).toBeVisible();
  await expect(page.locator('.public-information-card')).toHaveCount(4);
