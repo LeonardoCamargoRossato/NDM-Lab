@@ -270,7 +270,10 @@
       "parentId": "article-project",
       "navigation": "side",
       "component": "pages/article-project/ResearchInfoPage.tsx",
-      "assets": [],
+      "assets": [
+        "quantum-manifesto-cover-original",
+        "quantum-manifesto-cover-webp"
+      ],
       "status": "implemented"
     },
     {
@@ -284,7 +287,10 @@
       "parentId": "article-project",
       "navigation": "side",
       "component": "pages/article-project/ResearchInfoPage.tsx",
-      "assets": [],
+      "assets": [
+        "foton-rosangela-director-portrait",
+        "foton-leonardo-director-portrait"
+      ],
       "status": "implemented"
     }
   ]

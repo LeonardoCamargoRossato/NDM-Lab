@@ -1556,6 +1556,78 @@
         "code/src/lib/Assets.ts",
         "code/src/pages/researchhub/ResearchHubPage.tsx"
       ]
+    },
+    {
+      "asset_id": "foton-rosangela-director-portrait",
+      "description": "Official Instituto Foton public director portrait reused in the NDM Lab profile gallery",
+      "pages": [
+        "article-supplementary"
+      ],
+      "path": "code/public/assets/supplementary-information/directors/RosangelaMaraschin.webp",
+      "source": "LeonardoCamargoRossato/InstitutoFoton.org:code/public/assets/img-diretoria/FotoPerfilRosangelaMaraschin.webp",
+      "format": "WEBP",
+      "transform": "unchanged binary copy",
+      "access": "public",
+      "rights": "public institutional portrait; reused from project owner's official Instituto Foton repository",
+      "references": [
+        "code/src/lib/Assets.ts",
+        "code/src/pages/article-project/ResearchInfoPage.tsx"
+      ],
+      "status": "integrated"
+    },
+    {
+      "asset_id": "foton-leonardo-director-portrait",
+      "description": "Official Instituto Foton public director portrait reused in the NDM Lab profile gallery",
+      "pages": [
+        "article-supplementary"
+      ],
+      "path": "code/public/assets/supplementary-information/directors/LeonardoRossato.webp",
+      "source": "LeonardoCamargoRossato/InstitutoFoton.org:code/public/assets/img-diretoria/FotoPerfilLeonardoRossato.webp",
+      "format": "WEBP",
+      "transform": "unchanged binary copy",
+      "access": "public",
+      "rights": "public institutional portrait; reused from project owner's official Instituto Foton repository",
+      "references": [
+        "code/src/lib/Assets.ts",
+        "code/src/pages/article-project/ResearchInfoPage.tsx"
+      ],
+      "status": "integrated"
+    },
+    {
+      "asset_id": "quantum-manifesto-cover-original",
+      "description": "Original official National Quantum Manifesto cover image",
+      "pages": [
+        "article-manifesto"
+      ],
+      "path": "code/public/assets/supplementary-information/manifesto/OqueeoManifestoQuanticoNacional.png",
+      "source": "LeonardoCamargoRossato/InstitutoFoton.org:code/public/assets/05 - Manifesto/Imagens da Página/PNG/OqueeoManifestoQuanticoNacional.png",
+      "format": "PNG",
+      "transform": "unchanged binary copy",
+      "access": "public",
+      "rights": "public Instituto Foton project asset; project owner authorized reuse",
+      "references": [
+        "code/src/lib/Assets.ts",
+        "code/src/pages/article-project/ResearchInfoPage.tsx"
+      ],
+      "status": "preserved"
+    },
+    {
+      "asset_id": "quantum-manifesto-cover-webp",
+      "description": "Optimized official National Quantum Manifesto cover displayed on the NDM Lab page",
+      "pages": [
+        "article-manifesto"
+      ],
+      "path": "code/public/assets/supplementary-information/manifesto/OqueeoManifestoQuanticoNacional.webp",
+      "source": "LeonardoCamargoRossato/InstitutoFoton.org:code/public/assets/05 - Manifesto/Imagens da Página/WebP/OqueeoManifestoQuanticoNacional.webp",
+      "format": "WEBP",
+      "transform": "unchanged binary copy",
+      "access": "public",
+      "rights": "public Instituto Foton project asset; project owner authorized reuse",
+      "references": [
+        "code/src/lib/Assets.ts",
+        "code/src/pages/article-project/ResearchInfoPage.tsx"
+      ],
+      "status": "integrated"
     }
   ],
   "pending": [
