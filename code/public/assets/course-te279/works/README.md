@@ -1,3 +1,3 @@
 # TE-279 teaching works
 
-Only explicitly approved teaching materials. PDF originals are copied unchanged and inventoried. Costa HTML is a security-restricted derivative; original remains in Drive. MP4 remains on Drive, public link only; no scientific research attachments or private data. See CourseMediaAudit.md and AssetInventory.json.
+Only the approved owner-curated works are listed. PDF originals remain unchanged and inventoried. Costa Concordia has been retired from the current public build at the owner's request; original remains in Drive, history retained. MP4 remains on Drive; no restricted research material added. See CourseMediaAudit.md and AssetInventory.json.
