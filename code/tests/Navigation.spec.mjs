@@ -29,11 +29,14 @@ test('routes, four-module navigation, filters and localization',async({page},inf
  await page.getByRole('button',{name:/EN-US/}).click();
  await expect(page.getByRole('heading',{name:'Document collection — TE-279'})).toBeVisible();
  for(const route of ['webseer','template','artigo','artigo/revisao-bibliografica','artigo/inventario','sobre-o-autor','saiba-mais']){await page.goto('./#/'+route);await expect(page.locator('main h1')).toBeVisible();await page.screenshot({path:info.outputPath(route.replaceAll('/','-')+'.png'),fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy()}
- await page.goto('./#/saiba-mais');
- await page.getByRole('button',{name:'Menu lateral'}).click();
+ await page.goto('./#/webseer');
+ await page.getByRole('button',{name:'Side menu'}).click();
  await expect(page.locator('.sidebar-module')).toHaveCount(4);
  await page.locator('.sidebar-module').nth(1).locator('summary').click();
  await expect(page.locator('.sidebar-module-list .subnav a')).toHaveCount(2);
- expect(await page.locator('.sidebar-learn-link').getAttribute('href')).toBe('#/saiba-mais');
+ await expect(page.locator('.sidebar-learn-link')).toHaveAttribute('href','#/saiba-mais');
+ await page.locator('.sidebar-learn-link').click();
+ await expect(page.getByRole('heading',{name:'Learn More'})).toBeVisible();
+ await expect(page.locator('.sidebar')).toHaveCount(0);
  expect(errors).toEqual([]);
 });
