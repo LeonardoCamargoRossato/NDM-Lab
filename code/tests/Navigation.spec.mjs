@@ -33,7 +33,7 @@ test('routes, four-module navigation, filters and localization',async({page},inf
  await page.getByRole('button',{name:'Side menu'}).click();
  await expect(page.locator('.sidebar-module')).toHaveCount(4);
  await page.locator('.sidebar-module').nth(1).locator('summary').click();
- await expect(page.locator('.sidebar-module-list .subnav a')).toHaveCount(2);
+ await expect(page.locator('.sidebar-module').nth(1).locator('.subnav a')).toHaveCount(2);
  await expect(page.locator('.sidebar-learn-link')).toHaveAttribute('href','#/saiba-mais');
  await page.locator('.sidebar-learn-link').click();
  await expect(page.getByRole('heading',{name:'Learn More'})).toBeVisible();
