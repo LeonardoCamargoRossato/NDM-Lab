@@ -1,0 +1,89 @@
+name: Verify course media and anonymous video
+on:
+  push:
+    branches: [chore/ndm-asset-package]
+    paths: ['.github/workflows/VerifyCourseMedia.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 01da6725f6ebb9a9dd62932c083572f130af510a
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: code
+        run: npm ci && npm run build && npx playwright install --with-deps chromium
+      - name: Real responsive documents and anonymous video
+        working-directory: code
+        shell: bash
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/course-preview.log 2>&1 &
+          mkdir -p test-results/course-media
+          cat > VerifyCourseMedia.mjs <<'EOF'
+          import {chromium} from '@playwright/test';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const browser=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+          const base='http://127.0.0.1:4173/NDM-Lab/#/disciplina-te279/trabalhos';
+          const results={screenshots:[],video:{verifiedPlayback:false}};
+          try{
+           for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[768,1024],[390,844]]){
+            const page=await browser.newPage({viewport:{width,height}});
+            await page.goto(base);
+            const card=page.locator('[data-work-id="pcm-saw-swarm"]');
+            await card.scrollIntoViewIfNeeded();
+            await card.locator('canvas[data-rendered=true]').first().waitFor({timeout:25000});
+            await page.screenshot({path:'test-results/course-media/Course-'+width+'x'+height+'.png'});
+            await card.getByRole('button',{name:'Expandir PDF'}).click();
+            await page.locator('.course-pdf-modal canvas[data-rendered=true]').first().waitFor({timeout:25000});
+            await page.screenshot({path:'test-results/course-media/Pdf-'+width+'x'+height+'.png'});
+            results.screenshots.push(width+'x'+height);
+            await page.close();
+           }
+           const context=await browser.newContext({viewport:{width:1440,height:900}});
+           const page=await context.newPage();
+           const network=[];
+           page.on('response',r=>{if(r.url().includes('/preview')&&r.url().includes('drive.google.com'))network.push({status:r.status(),url:r.url().split('?')[0]})});
+           await page.goto(base);
+           const card=page.locator('[data-work-id="rpd-videocast"]');
+           await card.getByRole('button',{name:'Carregar videocast'}).click();
+           await card.locator('iframe').waitFor();
+           const start=Date.now();
+           while(Date.now()-start<60000&&!results.video.verifiedPlayback){
+            for(const frame of page.frames()){
+             if(frame===page.mainFrame())continue;
+             try{
+              const video=frame.locator('video').first();
+              if(await video.count()){
+               await video.evaluate(async v=>{v.muted=true;try{await v.play()}catch{}});
+               const before=await video.evaluate(v=>({time:v.currentTime,paused:v.paused,duration:v.duration,readyState:v.readyState}));
+               await page.waitForTimeout(1800);
+               const after=await video.evaluate(v=>({time:v.currentTime,paused:v.paused,duration:v.duration,readyState:v.readyState}));
+               if(after.time>before.time+0.3&&!after.paused){results.video={verifiedPlayback:true,anonymous:true,before,after};break}
+              }
+              for(const sel of ['.ytp-large-play-button','button[aria-label="Play"]','button[aria-label="Reproduzir"]']){
+               const btn=frame.locator(sel).first();
+               if(await btn.isVisible().catch(()=>false)){await btn.click({timeout:2000}).catch(()=>{});break}
+              }
+             }catch{}
+            }
+            if(!results.video.verifiedPlayback)await page.waitForTimeout(1200);
+           }
+           results.video.previewResponses=network;
+           results.video.frames=page.frames().map(f=>({host:(()=>{try{return new URL(f.url()).hostname}catch{return ''}})(),title:''}));
+           await card.scrollIntoViewIfNeeded();
+           await page.screenshot({path:'test-results/course-media/VideoAnonymous.png'});
+           await context.close();
+          }finally{fs.writeFileSync('test-results/course-media/Verification.json',JSON.stringify(results,null,2));console.log('COURSE_MEDIA_VERIFICATION',JSON.stringify(results));await browser.close()}
+          EOF
+          node VerifyCourseMedia.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-media-real-screenshots
+          path: code/test-results/course-media
