@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
-test('academic expansion pages, galleries, privacy and mobile layout',async({page})=>{
+test('academic expansion pages, galleries, privacy and mobile layout',async({page,context})=>{
+ await context.route('https://drive.google.com/file/d/1Ppr3b8VcOZ3rxK9TD4CVFVRZgXg_EXW3/preview',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><body>External player fixture</body></html>'}));
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('./#/educacao');
  await expect(page.getByRole('heading',{name:'Educação em NDM'})).toBeVisible();
@@ -38,8 +39,8 @@ test('academic expansion pages, galleries, privacy and mobile layout',async({pag
  await expect(page.getByRole('heading',{name:'Supplementary Information'})).toBeVisible();
  await expect(page.locator('a[href*="drive.google.com"],a[href*="docs.google.com"]')).toHaveCount(0);
  await page.goto('./#/disciplina-te279/trabalhos');
- await expect(page.locator('.academic-work-card')).toHaveCount(10);
- await expect(page.getByRole('button',{name:'Carregar videocast'})).toBeVisible();
+ await expect(page.locator('.academic-work-card')).toHaveCount(8);
+ await expect(page.locator('.course-video-stage iframe')).toBeVisible();
  await expect(page.getByRole('heading',{name:/Artigo final: tomada de decisão naturalista/})).toBeVisible();
  await page.setViewportSize({width:390,height:844});await page.goto('./#/educacao/rpd');
  await expect(page.getByRole('heading',{name:'RPD — Recognition-Primed Decision'})).toBeVisible();
