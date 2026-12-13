@@ -1,7 +1,9 @@
 import {assets} from '../lib/Assets';
-export const learnMoreModules=[
+type LearnMoreItem={labelPt:string;labelEn:string;to:string;icon:string;image?:string};
+type LearnMoreModule={id:string;number:string;titlePt:string;titleEn:string;descriptionPt:string;descriptionEn:string;items:LearnMoreItem[]};
+export const learnMoreModules:LearnMoreModule[]=[
  {id:'education',number:'01',titlePt:'Education',titleEn:'Education',descriptionPt:'Conteúdo introdutório sobre tomada de decisão naturalista.',descriptionEn:'Introductory content about Naturalistic Decision Making.',items:[{labelPt:'Education',labelEn:'Education',to:'/educacao',icon:'▤'}]},
  {id:'computational-tools',number:'02',titlePt:'Computational Tools',titleEn:'Computational Tools',descriptionPt:'Ferramentas para apoiar a pesquisa e a organização de referências.',descriptionEn:'Tools for research support and reference organization.',items:[{labelPt:'WebSeer',labelEn:'WebSeer',to:'/webseer',icon:'◌',image:assets.webSeerBrand},{labelPt:'LCR Research Hub',labelEn:'LCR Research Hub',to:'/researchhub',icon:'⌘'}]},
  {id:'scientific-research',number:'03',titlePt:'Scientific Research',titleEn:'Scientific Research',descriptionPt:'Pesquisa, artigo científico e contexto do Manifesto Quântico Nacional.',descriptionEn:'Research, scientific paper, and National Quantum Manifesto context.',items:[{labelPt:'Projeto e artigo científico',labelEn:'Research project and paper',to:'/artigo',icon:'◉'},{labelPt:'Manifesto Quântico Nacional',labelEn:'National Quantum Manifesto',to:'/artigo/manifesto-quantico',icon:'◈'},{labelPt:'Informações suplementares',labelEn:'Supplementary information',to:'/artigo/informacoes-suplementares',icon:'▧'}]},
  {id:'academic-course',number:'04',titlePt:'Academic Course',titleEn:'Academic Course',descriptionPt:'Disciplina TE-279 do ITA e trabalhos desenvolvidos.',descriptionEn:'ITA course TE-279 and related course work.',items:[{labelPt:'Sobre a disciplina TE-279',labelEn:'About course TE-279',to:'/disciplina-te279',icon:'▣'},{labelPt:'Trabalhos da disciplina',labelEn:'Course work',to:'/disciplina-te279/trabalhos',icon:'▤'}]}
-] as const;
+];
