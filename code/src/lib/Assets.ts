@@ -14,4 +14,4 @@ export const homeBackground: {imagePath: string | null; position: string; mobile
 };
 export const homeBackgroundUrl = homeBackground.imagePath ? root + homeBackground.imagePath : null;
 
-export const instituteDirectorPhotos={rosangela:root+'supplementary-information/directors/RosangelaMaraschin.webp',leonardo:root+'supplementary-information/directors/LeonardoRossato.webp'} as const;
+export const instituteDirectorPhotos={rosangela:root+'supplementary-information/directors/RosangelaMaraschin.webp',leonardo:root+'about-author/profile/LcrPortfolioProfile.webp'} as const;

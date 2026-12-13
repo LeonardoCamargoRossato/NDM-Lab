@@ -1628,6 +1628,42 @@
         "code/src/pages/article-project/ResearchInfoPage.tsx"
       ],
       "status": "integrated"
+    },
+    {
+      "asset_id": "lcr-portfolio-profile-original",
+      "description": "Original JPEG portrait of Leonardo Rossato mirrored from the LCR Portfolio profile",
+      "pages": [
+        "article-supplementary"
+      ],
+      "path": "code/public/assets/about-author/profile/originals/LcrPortfolioProfile.jpeg",
+      "source": "LeonardoCamargoRossato/LCR-SolutionsArchitecture-IA-Quantum:code/public/assets/about/profile/1792380122932-87ee4d65-cc32-4005-85d5-24fb6ed67957-fotoperfilLCR.jpeg",
+      "format": "JPEG",
+      "transform": "unchanged binary copy",
+      "access": "public",
+      "rights": "public portfolio portrait; project owner authorized reuse",
+      "references": [
+        "code/src/lib/Assets.ts",
+        "code/src/pages/article-project/ResearchInfoPage.tsx"
+      ],
+      "status": "preserved"
+    },
+    {
+      "asset_id": "lcr-portfolio-profile-webp",
+      "description": "Optimized front-facing portrait of Leonardo Rossato displayed in the public NDM Lab director card",
+      "pages": [
+        "article-supplementary"
+      ],
+      "path": "code/public/assets/about-author/profile/LcrPortfolioProfile.webp",
+      "source": "LeonardoCamargoRossato/LCR-SolutionsArchitecture-IA-Quantum:code/public/assets/about/profile/1792380122932-87ee4d65-cc32-4005-85d5-24fb6ed67957-fotoperfilLCR.webp",
+      "format": "WEBP",
+      "transform": "unchanged binary copy",
+      "access": "public",
+      "rights": "public portfolio portrait; project owner authorized reuse",
+      "references": [
+        "code/src/lib/Assets.ts",
+        "code/src/pages/article-project/ResearchInfoPage.tsx"
+      ],
+      "status": "integrated"
     }
   ],
   "pending": [
