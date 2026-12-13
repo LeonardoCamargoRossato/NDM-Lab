@@ -1,2 +1,27 @@
 import {test,expect} from '@playwright/test';
-test('scientific sidebar and image viewer',async({page},info)=>{const png=[];page.on('request',r=>{if(/Capa\d+\.png$/.test(r.url()))png.push(r.url())});await page.goto('./');await expect(page.getByRole('heading',{name:'NDM Lab',exact:true})).toBeVisible();await page.getByRole('button',{name:'Menu lateral'}).click();await expect(page.getByRole('link',{name:'Sobre o WebSeer'})).toBeVisible();await expect(page.getByRole('link',{name:'LCR Research Hub'})).toBeVisible();await expect(page.getByRole('link',{name:'Sobre o artigo',exact:true})).toBeVisible();await expect(page.getByRole('link',{name:'Revisão bibliográfica'})).toBeVisible();await expect(page.getByRole('link',{name:'Inventário bibliográfico'})).toBeVisible();await page.screenshot({path:info.outputPath('scientific-sidebar.png')});await page.getByRole('button',{name:'Projeto de artigo'}).click();await expect(page.getByRole('link',{name:'Inventário bibliográfico'})).toHaveCount(0);await page.getByRole('button',{name:'Projeto de artigo'}).click();await page.getByRole('link',{name:'Revisão bibliográfica'}).click();await expect(page.getByRole('heading',{name:'Revisão bibliográfica'})).toBeVisible();await page.goto('./#/webseer');await expect(page.getByRole('heading',{name:'WebSeer',exact:true})).toBeVisible();const card=page.locator('.screenshot-gallery .screenshot-card').first();await card.scrollIntoViewIfNeeded();await expect(card.locator('img')).toBeVisible();expect(png).toHaveLength(0);await card.click();const viewer=page.getByRole('dialog');await expect(viewer).toBeVisible();await expect.poll(()=>png.length).toBe(1);await expect.poll(()=>viewer.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();const zoom=viewer.getByRole('textbox',{name:'Percentual de zoom'});await zoom.fill('73');await zoom.press('Enter');await expect(zoom).toHaveValue('73');await viewer.getByRole('button',{name:'Ampliar'}).click();await expect(zoom).toHaveValue('83');await page.screenshot({path:info.outputPath('viewer-zoom.png')});await expect(viewer.getByRole('link',{name:'Download'})).toHaveAttribute('href',/Capa01\.png$/);await expect.poll(()=>page.evaluate(()=>document.body.style.overflow)).toBe('hidden');await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);await expect(card).toBeFocused();await expect.poll(()=>page.evaluate(()=>document.body.style.overflow)).not.toBe('hidden');});
+test('scientific sidebar and image viewer',async({page},info)=>{
+ const png=[];page.on('request',r=>{if(/Capa\d+\.png$/.test(r.url()))png.push(r.url())});
+ await page.goto('./');
+ await expect(page.getByRole('heading',{name:'NDM Lab',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Menu lateral'}).click();
+ await expect(page.locator('.sidebar-module')).toHaveCount(4);
+ const tools=page.locator('.sidebar-module').nth(1);
+ await tools.locator('summary').click();
+ await expect(tools.getByRole('link',{name:'WebSeer'})).toBeVisible();
+ await expect(tools.getByRole('link',{name:'LCR Research Hub'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Sobre o artigo',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Revisão bibliográfica'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Inventário bibliográfico'})).toBeVisible();
+ await page.screenshot({path:info.outputPath('scientific-sidebar.png')});
+ await page.getByRole('button',{name:'Projeto de artigo'}).click();
+ await expect(page.getByRole('link',{name:'Inventário bibliográfico'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Projeto de artigo'}).click();
+ await page.getByRole('link',{name:'Revisão bibliográfica'}).click();
+ await expect(page.getByRole('heading',{name:'Revisão bibliográfica'})).toBeVisible();
+ await page.goto('./#/webseer');
+ await expect(page.getByRole('heading',{name:'WebSeer',exact:true})).toBeVisible();
+ const card=page.locator('.screenshot-gallery .screenshot-card').first();
+ await card.scrollIntoViewIfNeeded();await expect(card.locator('img')).toBeVisible();expect(png).toHaveLength(0);await card.click();
+ const viewer=page.getByRole('dialog');await expect(viewer).toBeVisible();await expect.poll(()=>png.length).toBe(1);await expect.poll(()=>viewer.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+ const zoom=viewer.getByRole('textbox',{name:'Percentual de zoom'});await zoom.fill('73');await zoom.press('Enter');await expect(zoom).toHaveValue('73');await viewer.getByRole('button',{name:'Ampliar'}).click();await expect(zoom).toHaveValue('83');await page.screenshot({path:info.outputPath('viewer-zoom.png')});await expect(viewer.getByRole('link',{name:'Download'})).toHaveAttribute('href',/Capa01\.png$/);await expect.poll(()=>page.evaluate(()=>document.body.style.overflow)).toBe('hidden');await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);await expect(card).toBeFocused();await expect.poll(()=>page.evaluate(()=>document.body.style.overflow)).not.toBe('hidden');
+});

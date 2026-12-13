@@ -13,6 +13,9 @@ test('supplementary public information, director gallery and manifesto cover',as
  await expect(page.getByRole('link',{name:'LCR Research Hub'})).toHaveAttribute('href','#/researchhub');
  await expect(page.getByRole('link',{name:'Trabalhos da disciplina'})).toHaveAttribute('href','#/disciplina-te279/trabalhos');
  await expect(page.locator('.director-card')).toHaveCount(2);
+ await expect(page.locator('.director-card').filter({hasText:'Rosângela Viegas Maraschin'})).toContainText('ro.viegas01@gmail.com');
+ await expect(page.locator('.director-card').filter({hasText:'Leonardo Camargo Rossato'})).toContainText('leo.c.rossato@gmail.com');
+ await expect(page.locator('.director-card').filter({hasText:'Leonardo Camargo Rossato'}).locator('img')).toHaveAttribute('src',/LcrPortfolioProfile\\.webp/);
  const ro=page.locator('.director-card').filter({hasText:'Rosângela Viegas Maraschin'});
  await ro.click();
  const profile=page.locator('.director-profile-dialog [role="dialog"]');

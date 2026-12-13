@@ -60,12 +60,12 @@ test('dropdown marks, template screenshots and original cover on demand',async({
  const originals=[];
  page.on('request',r=>{if(/\/(Reference(Home|Sidebar|LearnMore)|WebSeerCover)\.png$/.test(r.url()))originals.push(r.url())});
  await page.goto('./');
- await page.getByRole('button',{name:'Saiba mais'}).click();
- for(const name of ['Sobre o WebSeer','Sobre o template']){
-  const img=page.getByRole('link',{name,exact:true}).locator('img');
-  await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBeTruthy();
- }
- await page.getByRole('link',{name:'Sobre o template'}).click();
+ await page.getByRole('link',{name:'Saiba mais',exact:true}).click();
+ await page.getByRole('button',{name:'Abrir módulos do Saiba mais'}).click();
+ await expect(page.locator('.learn-dropdown-module')).toHaveCount(4);
+ const img=page.locator('.learn-dropdown-module').filter({hasText:'Computational Tools'}).locator('img');
+ await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBeTruthy();
+ await page.goto('./#/template');
  const cards=page.locator('.screenshot-gallery .screenshot-card');
  await expect(cards).toHaveCount(3);
  for(const card of await cards.all()){
