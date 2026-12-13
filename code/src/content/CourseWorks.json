@@ -92,8 +92,8 @@
     "method": "NDM · leitura crítica",
     "descriptionPt": "Atividade de leitura e discussão de textos relacionados, com apresentação de até cinco slides.",
     "descriptionEn": "Reading and discussion of related texts, with a presentation of up to five slides.",
-    "outputPt": "PDF localizado, mas autoria e autorização de publicação ainda não comprovadas.",
-    "outputEn": "PDF located, but authorship and publication authorization are not yet verified.",
+    "outputPt": "Apresentação didática de seis páginas; autoria confirmada na capa e nos metadados. Autorização de publicação específica ainda não confirmada.",
+    "outputEn": "Six-page teaching presentation; authorship verified on the cover and in metadata. Specific publication authorization is not yet confirmed.",
     "statusPt": "Avaliação confirmada; documento não publicado.",
     "statusEn": "Grading confirmed; document withheld.",
     "kind": "pending"
