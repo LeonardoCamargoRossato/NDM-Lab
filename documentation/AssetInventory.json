@@ -1617,7 +1617,8 @@
       "asset_id": "quantum-manifesto-cover-webp",
       "description": "Optimized official National Quantum Manifesto cover displayed on the NDM Lab page",
       "pages": [
-        "article-manifesto"
+        "article-manifesto",
+        "course-deliverables"
       ],
       "path": "code/public/assets/supplementary-information/manifesto/OqueeoManifestoQuanticoNacional.webp",
       "source": "LeonardoCamargoRossato/InstitutoFoton.org:code/public/assets/05 - Manifesto/Imagens da Página/WebP/OqueeoManifestoQuanticoNacional.webp",
@@ -1627,7 +1628,8 @@
       "rights": "public Instituto Foton project asset; project owner authorized reuse",
       "references": [
         "code/src/lib/Assets.ts",
-        "code/src/pages/article-project/ResearchInfoPage.tsx"
+        "code/src/pages/article-project/ResearchInfoPage.tsx",
+        "code/src/pages/course-te279/CourseResearchVisual.tsx"
       ],
       "status": "integrated"
     },
@@ -1757,28 +1759,6 @@
       "references": [
         "code/src/content/CourseWorks.json",
         "code/src/components/viewers/CoursePdfPreview.tsx"
-      ]
-    },
-    {
-      "asset_id": "course-costa-concordia",
-      "description": "Costa Concordia case study, security-isolated derivative",
-      "pages": [
-        "course-deliverables"
-      ],
-      "path": "code/public/assets/course-te279/works/costa-concordia/CostaConcordia.html",
-      "source": "Planner-authorized HTML from Drive; original preserved in Drive",
-      "source_file_id": "1JJQIpb0QS4QBNoKd1LOH9OPDks-I4qk_",
-      "source_sha256": "6088f7862fc1889b084f74b7732314efb24de12680a637bb6dba7c6e107237ec",
-      "git_blob_sha": "4a31e7ac1d499e62d0d649a088fa0c95ee70ed89",
-      "sha256": "5da273af2c6f4336815064af34386381733ad39883a9d48648ec6834c1d45f9b",
-      "size_bytes": 30853,
-      "format": "HTML",
-      "rights": "Authorized teaching material; original in private Drive; external fonts removed, restrictive CSP, no new simulator",
-      "access": "public",
-      "status": "integrated",
-      "references": [
-        "code/src/content/CourseWorks.json",
-        "code/src/pages/course-te279/CourseWorkPage.tsx"
       ]
     }
   ],
