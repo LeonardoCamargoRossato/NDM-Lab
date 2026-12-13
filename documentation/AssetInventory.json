@@ -1,5 +1,5 @@
 {
-  "version": "1.7",
+  "version": "1.9",
   "assets": [
     {
       "asset_id": "ita-institutional-logo",
@@ -367,7 +367,8 @@
       "asset_id": "rpd-original",
       "description": "rpd-original",
       "pages": [
-        "home"
+        "home",
+        "course-deliverables"
       ],
       "path": "code/public/assets/home/rpd/RpdThreeExamples.png",
       "source": "Planner ZIP; exact original",
@@ -381,7 +382,8 @@
       "access": "public",
       "references": [
         "code/src/lib/Assets.ts",
-        "code/src/pages/home/HomePage.tsx"
+        "code/src/pages/home/HomePage.tsx",
+        "code/src/pages/course-te279/CourseWorkPage.tsx"
       ],
       "status": "integrated"
     },
@@ -1664,6 +1666,120 @@
         "code/src/pages/article-project/ResearchInfoPage.tsx"
       ],
       "status": "integrated"
+    },
+    {
+      "asset_id": "course-pcm-saw-swarm",
+      "description": "PcmSawSwarm.pdf",
+      "pages": [
+        "course-deliverables"
+      ],
+      "path": "code/public/assets/course-te279/works/pcm-saw-swarm/PcmSawSwarm.pdf",
+      "source": "Planner-authorized teaching file from Drive",
+      "source_file_id": "1TvrZSDPK4gJvRA0m-aeY_hgJqBQkmAqW",
+      "author": "Leonardo Camargo Rossato",
+      "format": "PDF",
+      "git_blob_sha": "ad0a37aea7e3e6728d95eb5d6e7222cf9a283aba",
+      "sha256": "1e8c28ac12b8fa9d6cc090950e80ab77d622a43aff9e3941dd87d69b1a46c80d",
+      "size_bytes": 1161049,
+      "page_count": 6,
+      "rights": "Authorized by project owner for course publication",
+      "access": "public",
+      "status": "integrated",
+      "references": [
+        "code/src/content/CourseWorks.json",
+        "code/src/components/viewers/CoursePdfPreview.tsx"
+      ]
+    },
+    {
+      "asset_id": "course-rpd-air-encounters",
+      "description": "RpdAirEncounters.pdf",
+      "pages": [
+        "course-deliverables"
+      ],
+      "path": "code/public/assets/course-te279/works/rpd-air-encounters/RpdAirEncounters.pdf",
+      "source": "Planner-authorized teaching file from Drive",
+      "source_file_id": "1vvbBQe3KYCFxaOMVMT6GJrZSw3l8pcTm",
+      "author": "Leonardo Camargo Rossato",
+      "format": "PDF",
+      "git_blob_sha": "7cc243448ee7fce19c5c6497920ad4da3e60364a",
+      "sha256": "d7f6985d427e62b737419b18c640ac12c649cebf499a3ec340c289a75df32cd6",
+      "size_bytes": 123043,
+      "page_count": 4,
+      "rights": "Authorized by project owner for course publication",
+      "access": "public",
+      "status": "integrated",
+      "references": [
+        "code/src/content/CourseWorks.json",
+        "code/src/components/viewers/CoursePdfPreview.tsx"
+      ]
+    },
+    {
+      "asset_id": "course-comparative-review",
+      "description": "ComparativeReview.pdf",
+      "pages": [
+        "course-deliverables"
+      ],
+      "path": "code/public/assets/course-te279/works/comparative-review/ComparativeReview.pdf",
+      "source": "Planner-authorized teaching file from Drive",
+      "source_file_id": "13xOQLlNL5TMI6eNCeuRbFcxtO0k31dOU",
+      "author": "Leonardo Camargo Rossato",
+      "format": "PDF",
+      "git_blob_sha": "f77ef68df676cecc9522eed53a9d4074111fec91",
+      "sha256": "67b482fc6cc5e28c8560cbb8ba2e1bb50d48fdc2eb985429b65112e02c1068cf",
+      "size_bytes": 5067403,
+      "page_count": 5,
+      "rights": "Authorized by project owner for course publication",
+      "access": "public",
+      "status": "integrated",
+      "references": [
+        "code/src/content/CourseWorks.json",
+        "code/src/components/viewers/CoursePdfPreview.tsx"
+      ]
+    },
+    {
+      "asset_id": "course-flight-814",
+      "description": "Flight814V14.pdf",
+      "pages": [
+        "course-deliverables"
+      ],
+      "path": "code/public/assets/course-te279/works/flight-814/Flight814V14.pdf",
+      "source": "Planner-authorized teaching file from Drive",
+      "source_file_id": "15s6D1keqtnLks2KcMURNIPtDgRsJ8xqM",
+      "author": "Leonardo Camargo Rossato",
+      "format": "PDF",
+      "git_blob_sha": "4999eeff4ddeed61250dc15f59f5ca33e13c5302",
+      "sha256": "086abd7d5a41e62cdaed7cb5098bdf19b984914d1fcbf73996451036a8f22438",
+      "size_bytes": 927733,
+      "page_count": 4,
+      "rights": "Authorized by project owner for course publication",
+      "access": "public",
+      "status": "integrated",
+      "references": [
+        "code/src/content/CourseWorks.json",
+        "code/src/components/viewers/CoursePdfPreview.tsx"
+      ]
+    },
+    {
+      "asset_id": "course-costa-concordia",
+      "description": "Costa Concordia case study, security-isolated derivative",
+      "pages": [
+        "course-deliverables"
+      ],
+      "path": "code/public/assets/course-te279/works/costa-concordia/CostaConcordia.html",
+      "source": "Planner-authorized HTML from Drive; original preserved in Drive",
+      "source_file_id": "1JJQIpb0QS4QBNoKd1LOH9OPDks-I4qk_",
+      "source_sha256": "6088f7862fc1889b084f74b7732314efb24de12680a637bb6dba7c6e107237ec",
+      "git_blob_sha": "4a31e7ac1d499e62d0d649a088fa0c95ee70ed89",
+      "sha256": null,
+      "size_bytes": null,
+      "format": "HTML",
+      "rights": "Authorized teaching material; original in private Drive; external fonts removed, restrictive CSP, no new simulator",
+      "access": "public",
+      "status": "integrated",
+      "references": [
+        "code/src/content/CourseWorks.json",
+        "code/src/pages/course-te279/CourseWorkPage.tsx"
+      ]
     }
   ],
   "pending": [

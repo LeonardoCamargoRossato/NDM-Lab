@@ -71,7 +71,13 @@
       "navigation": "context",
       "component": "pages/course-te279/CourseWorkPage.tsx",
       "assets": [
-        "ita-institutional-logo"
+        "ita-institutional-logo",
+        "course-pcm-saw-swarm",
+        "course-rpd-air-encounters",
+        "course-comparative-review",
+        "course-flight-814",
+        "course-costa-concordia",
+        "rpd-original"
       ],
       "status": "implemented"
     },
