@@ -38,8 +38,8 @@ test('academic expansion pages, galleries, privacy and mobile layout',async({pag
  await expect(page.getByRole('heading',{name:'Supplementary Information'})).toBeVisible();
  await expect(page.locator('a[href*="drive.google.com"],a[href*="docs.google.com"]')).toHaveCount(0);
  await page.goto('./#/disciplina-te279/trabalhos');
- await expect(page.locator('.academic-work-card')).toHaveCount(8);
- await expect(page.getByText('A entrega foi avaliada, mas o link público oficial do vídeo não foi localizado.')).toBeVisible();
+ await expect(page.locator('.academic-work-card')).toHaveCount(10);
+ await expect(page.getByRole('button',{name:'Carregar videocast'})).toBeVisible();
  await expect(page.getByRole('heading',{name:/Artigo final: tomada de decisão naturalista/})).toBeVisible();
  await page.setViewportSize({width:390,height:844});await page.goto('./#/educacao/rpd');
  await expect(page.getByRole('heading',{name:'RPD — Recognition-Primed Decision'})).toBeVisible();
