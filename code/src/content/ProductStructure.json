@@ -290,7 +290,8 @@
       "assets": [
         "foton-rosangela-director-portrait",
         "foton-leonardo-director-portrait",
-        "lcr-portfolio-profile-webp"
+        "lcr-portfolio-profile-webp",
+        "lcr-portfolio-profile-original"
       ],
       "status": "implemented"
     }
