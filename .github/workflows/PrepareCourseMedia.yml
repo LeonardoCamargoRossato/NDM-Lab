@@ -1,0 +1,58 @@
+name: Prepare course media and dependency lock
+on:
+  push:
+    branches: [chore/ndm-asset-package]
+    paths: ['.github/workflows/PrepareCourseMedia.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/course-work-media
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reassemble exact authorized review
+        run: |
+          test "$(git rev-parse HEAD)" = "097a2c93be2fbb2885637ebeed617411bc3429f1"
+          git fetch --no-tags origin "$GITHUB_SHA"
+          mkdir -p code/public/assets/course-te279/works/comparative-review
+          for n in 01 02 03 04 05 06; do
+            git show "$GITHUB_SHA:asset-intake/review/Part$n.bin"
+          done > code/public/assets/course-te279/works/comparative-review/ComparativeReview.pdf
+          echo '67b482fc6cc5e28c8560cbb8ba2e1bb50d48fdc2eb985429b65112e02c1068cf  code/public/assets/course-te279/works/comparative-review/ComparativeReview.pdf' | sha256sum -c
+          test "$(git hash-object code/public/assets/course-te279/works/comparative-review/ComparativeReview.pdf)" = "f77ef68df676cecc9522eed53a9d4074111fec91"
+          python - <<'PY'
+          import pathlib,hashlib,json,subprocess
+          p=pathlib.Path('documentation/AssetInventory.json')
+          j=json.loads(p.read_text())
+          for asset in j['assets']:
+              if not asset['path'].startswith('code/public/assets/course-te279/works/'): continue
+              data=pathlib.Path(asset['path']).read_bytes()
+              digest=hashlib.sha256(data).hexdigest()
+              if asset['sha256']: assert asset['sha256']==digest,asset['path']
+              if asset['size_bytes']: assert asset['size_bytes']==len(data),asset['path']
+              assert subprocess.check_output(['git','hash-object',asset['path']],text=True).strip()==asset['git_blob_sha']
+              asset['sha256']=digest;asset['size_bytes']=len(data)
+          p.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Lock PDF.js locally
+        working-directory: code
+        run: |
+          npm install --package-lock-only --ignore-scripts
+          npm ci
+          npm run typecheck
+          npm test
+          node scripts/ValidateStructure.mjs
+      - name: Commit complete verified media and lockfile
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add code/public/assets/course-te279/works documentation/AssetInventory.json code/package-lock.json
+          git commit -m "assets: reconstruct exact approved review and lock PDF rendering dependency"
+          git push origin HEAD:feat/course-work-media
